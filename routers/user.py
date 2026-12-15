@@ -1,5 +1,5 @@
 from dependencies import ConfigsDep, UnverifyTimeoutDep
-from fastapi import APIRouter, HTTPException, status, Request
+from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, Field
 
 
@@ -11,9 +11,6 @@ router = APIRouter(
 class LoginRequest(BaseModel):
     user_id: str = Field(min_length=1)
     password: str = Field(min_length=1)
-
-def get_configs(request: Request):
-    return request.app.state.configs
 
 @router.post("/login")  # 接口路径
 async def login(
