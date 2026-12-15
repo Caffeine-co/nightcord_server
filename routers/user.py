@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, Field
 
 
@@ -19,6 +19,6 @@ async def login(body: LoginRequest):
     # todo: 实现用户登录逻辑
 
     raise HTTPException(
-        status_code=501,
+        status_code=status.HTTP_501_NOT_IMPLEMENTED,    # 501,
         detail="Not implemented"
     )

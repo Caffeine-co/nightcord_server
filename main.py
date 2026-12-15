@@ -2,13 +2,12 @@
 # ReDoc：http://127.0.0.1:8000/redoc
 # OpenAPI Schema：http://127.0.0.1:8000/openapi.json
 from fastapi import FastAPI
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 from routers import user
 
 
-class LoginRequest(BaseModel):
-    user_id: str = Field(min_length=1)
-    password: str = Field(min_length=1)
+class HealthResponse(BaseModel):
+    status: str
 
 app = FastAPI(
     title="Temp Server",
@@ -20,6 +19,6 @@ app.include_router(
     prefix="/v1"    # 应用层前缀
 )
 
-@app.get("/v1/health")
+@app.get("/v1/health", response_model=HealthResponse)
 async def health():
     return {"status": "ok"}
