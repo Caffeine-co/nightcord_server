@@ -1,7 +1,10 @@
 # Swagger UI：http://127.0.0.1:8000/docs
 # ReDoc：http://127.0.0.1:8000/redoc
 # OpenAPI Schema：http://127.0.0.1:8000/openapi.json
+import json
+from contextlib import asynccontextmanager
 from fastapi import FastAPI
+from pathlib import Path
 from pydantic import BaseModel
 from routers import user
 
@@ -9,9 +12,19 @@ from routers import user
 class HealthResponse(BaseModel):
     status: str
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    config_path = Path(__file__).parent / "_configs.json"
+    with config_path.open("r", encoding="utf-8") as f:
+        app.state.configs = json.load(f)
+    print("Startup")
+    yield
+    print("Shutdown")
+
 app = FastAPI(
     title="Temp Server",
-    version="0.1.0"
+    version="0.1.0",
+    lifespan=lifespan,
 )
 
 app.include_router(

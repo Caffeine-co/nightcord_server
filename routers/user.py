@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, status, Request
 from pydantic import BaseModel, Field
 
 
@@ -12,7 +12,10 @@ class LoginRequest(BaseModel):
     password: str = Field(min_length=1)
 
 @router.post("/login")  # 接口路径
-async def login(body: LoginRequest):
+async def login(body: LoginRequest, request: Request):
+    configs = request.app.state.configs
+    print(configs["unverify_timeout"])
+
     user_id = body.user_id
     password = body.password
 
