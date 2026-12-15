@@ -13,13 +13,15 @@ class HealthResponse(BaseModel):
     status: str
 
 @asynccontextmanager
-async def lifespan(app: FastAPI):
+async def lifespan(_app: FastAPI):
     config_path = Path(__file__).parent / "_configs.json"
     with config_path.open("r", encoding="utf-8") as f:
-        app.state.configs = json.load(f)
+        _app.state.configs = json.load(f)
     print("Startup")
-    yield
-    print("Shutdown")
+    try:
+        yield
+    finally:
+        print("Shutdown")
 
 app = FastAPI(
     title="Temp Server",
