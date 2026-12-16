@@ -10,7 +10,7 @@ async def request_logger(request: Request, call_next):
     """
     GET /v1/health 200 4.80ms
     INFO:     127.0.0.1:63569 - "GET /v1/health HTTP/1.1" 200 OK
-    两条日志语意重复，后期进行处理
+    两条日志语意重复，可通过启动参数 --no-access-log 关闭 Uvicorn 的访问日志
     """
     response.headers["X-Process-Time-Ms"] = f"{elapsed:.2f}"
     return response

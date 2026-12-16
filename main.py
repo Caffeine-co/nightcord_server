@@ -7,7 +7,7 @@ from fastapi import FastAPI, Request
 from middleware import request_logger
 from pathlib import Path
 from pydantic import BaseModel
-from routers import user
+from routers import user, ws
 
 
 class HealthResponse(BaseModel):
@@ -49,6 +49,7 @@ app.include_router(
     user.router,
     prefix="/v1"    # 应用层前缀
 )
+app.include_router(ws.router, prefix="/v1")
 
 @app.get("/v1/health", response_model=HealthResponse)
 async def health():
