@@ -2,6 +2,7 @@
 # ReDoc：http://127.0.0.1:8000/redoc
 # OpenAPI Schema：http://127.0.0.1:8000/openapi.json
 import json
+from connections import ConnectionManager
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from middleware import request_logger
@@ -18,6 +19,7 @@ async def lifespan(_app: FastAPI):
     config_path = Path(__file__).parent / "_configs.json"
     with config_path.open("r", encoding="utf-8") as f:
         _app.state.configs = json.load(f)   # type: ignore
+    _app.state.connections = ConnectionManager()    # type: ignore
     print("Startup")
     try:
         yield
