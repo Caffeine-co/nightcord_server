@@ -105,10 +105,10 @@ sequenceDiagram
     participant D as 服务端
     participant E as 数据库
     
-    A->>C: 设定用户名、密码
-    C->>C: 校验字符组成规则
-    C->>C: 加密运算
+    A->>C: 设定用户名（模仿推特用户名形式）、密码
+    C->>C: 密码加盐哈希
     C->>D: POST /v1/user/register
+    D->>D: 校验用户名字符组成
     D->>E: 检查用户名重复性
     D->>D: 签发用户登录凭证
     D->>E: 相关用户信息入库
@@ -125,7 +125,7 @@ sequenceDiagram
     participant E as 数据库
     
     A->>C: 输入用户名、密码
-    C->>C: 加密运算
+    C->>C: 密码加盐哈希
     C->>D: POST /v1/user/login?isExecuteLogin=False
     D->>E: 查询用户数据
     D->>C: return 用户信息进行确认
